@@ -47,7 +47,10 @@
         <input type="submit" value="LOGIN">
 
         <div class="sign">
-            <span style="color: black;">Don't Have Account? <a href="register" style="color:blue; text-decoration:none;">Register Now</a></span>
+            <span style="color: black;" class="mb-4">Don't Have Account? <a href="register" style="color:blue; text-decoration:none;">Register Now</a></span>
+        </div>
+        <div>
+          <span><a href="/"><h4 style="color: blue;">TIBRA HARDWARE</h4></a></span>
         </div>
         </form>
     </div>

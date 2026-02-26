@@ -33,6 +33,13 @@ $routes->get('user', 'AdminController::user');
 $routes->post('store', 'AdminController::store');
 $routes->post('update/(:num)', 'AdminController::update/$1');
 $routes->get('delete/(:num)', 'AdminController::delete/$1');
+//Admin History
+$routes->get('/pengiriman', 'AdminController::pengiriman');
+$routes->post('/admin/kirim/(:num)', 'AdminController::kirim/$1');
+$routes->post('home/markAsReceived/(:num)', 'Home::setDelivered/$1');
+$routes->post('home/deleteHistory/(:num)', 'Home::deleteHistory/$1');
+
+
 
 // Diskon (Routes yang berhubungan dengan diskon di DiskonController)
 $routes->post('diskon/store', 'DiskonController::store'); // Menyimpan diskon baru
@@ -57,11 +64,15 @@ $routes->get('/home/shopnow/(:num)', 'Home::shopnow/$1');
 
 // Shipping
 $routes->post('/home/finishPayment', 'Home::finishPayment');
+$routes->get('/shipping', 'Home::shipping');
+$routes->get('/shipping/setDelivered/(:num)', 'Home::setDelivered/$1');
+
 
 // Shipping dan History
 $routes->get('shipping', 'Home::shipping'); // <== ini penting untuk menghindari 404
 $routes->get('history', 'Home::history');
 $routes->get('home/history', 'Home::history');
+$routes->get('index', 'Home::index');
 
 // Pembelian
 $routes->post('pembelian/simpan', 'PembelianController::simpan');
@@ -74,9 +85,15 @@ $routes->get('/cart/delete/(:num)', 'CartController::delete/$1');
 
 //OTP Forget Password
 $routes->get('forgot-password', 'AuthController::forpas');
+$routes->get('verif', 'AuthController::verif');
 $routes->post('forgot-password', 'AuthController::forgotPasswordProcess');
 
 $routes->post('verify-otp', 'AuthController::verifyOtpProcess');
 
 $routes->get('reset-password', 'AuthController::showResetPasswordForm');
 $routes->post('reset-password', 'AuthController::resetPasswordProcess');
+
+
+// export
+$routes->get('admincontroller/export', 'AdminController::export');
+

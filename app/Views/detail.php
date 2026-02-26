@@ -196,15 +196,34 @@
         <div class="product-info">
           <p class="product-type"><?= esc($produk['type_produk']) ?></p>
           <h3 class="product-name"><?= esc($produk['nama_produk']) ?></h3>
-          <p class="product-price">Rp. <?= number_format($produk['harga_produk'], 0, ',', '.') ?></p>
-          <form action="<?= base_url('/cart/add') ?>" method="post">
-            <input type="hidden" name="id_produk" value="<?= esc($produk['id_produk']) ?>">
-            
-            <label for="qty">Qty</label>
-            <input type="number" name="qty" id="qty" min="1" max="999" value="1"
-              oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);" required>
-            <button type="submit" class="shop-btn">Add to Cart</button>
-          </form>
+          <?php if ($produk['diskon'] > 0) : ?>
+  <p class="product-price">
+    <span class="text-danger text-decoration-line-through">Rp <?= number_format($produk['harga_produk'], 0, ',', '.') ?></span><br>
+    <span class="text-success fw-bold">Rp <?= number_format($produk['harga_akhir'], 0, ',', '.') ?></span><br>
+    <span class="badge bg-danger">Diskon <?= $produk['diskon'] ?>%</span>
+  </p>
+<?php else : ?>
+  <p class="product-price">Rp <?= number_format($produk['harga_produk'], 0, ',', '.') ?></p>
+<?php endif; ?>
+
+<form action="<?= base_url('/cart/add') ?>" method="post" onsubmit="return checkStock()">
+  <input type="hidden" name="id_produk" value="<?= esc($produk['id_produk']) ?>">
+
+  <label for="qty">Qty</label>
+  <input type="number" name="qty" id="qty" min="1" 
+  max="<?= esc($produk['jumlah']) ?>" 
+  value="1"
+  oninput="validateQty(this)"
+  required>
+
+
+  <?php if ($produk['jumlah'] <= 0): ?>
+    <button type="submit" class="shop-btn" style="background-color: grey; cursor: not-allowed;" disabled>Habis</button>
+  <?php else: ?>
+    <button type="submit" class="shop-btn">Add to Cart</button>
+  <?php endif; ?>
+</form>
+
         </div>
       </div>
       
@@ -241,6 +260,17 @@
   </footer>
 
   <!-- JS -->
+  <script>
+  function checkStock() {
+    var stock = <?= json_encode($produk['jumlah']) ?>;
+    if (stock <= 0) {
+      alert('Maaf, produk ini habis.');
+      return false; // cegah submit
+    }
+    return true;
+  }
+</script>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

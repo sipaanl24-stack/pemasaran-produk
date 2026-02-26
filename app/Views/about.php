@@ -144,38 +144,9 @@
 </head>
 <body>
   <!-- Navbar -->
-   <!-- Navbar -->
-<nav class="navbar navbar-expand-lg px-4">
-  <a class="navbar-brand fw-bold" href="<?= base_url() ?>">TIBRA <span>HARDWARE</span></a>
-  <div class="ms-auto d-flex align-items-center">
-    <ul class="navbar-nav flex-row gap-3">
-      <?php 
-      $session = \Config\Services::session();
-      if (!$session->get('logged_in')): ?>
-        <!-- Jika belum login -->
-        <li class="nav-item">
-          <a class="nav-link" href="<?= base_url('login') ?>">Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="<?= base_url('register') ?>">Register</a>
-        </li>
-      <?php else: ?>
-        <!-- Jika sudah login -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-            <i class="bi bi-person-circle me-1"></i>
-            <?= esc($session->get('fullname')) ?>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="<?= base_url('profile') ?>">Profile</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="<?= base_url('logout') ?>">Logout</a></li>
-          </ul>
-        </li>
-      <?php endif; ?>
-    </ul>
-  </div>
-</nav>
+  <!-- Navbar -->
+<?php $session = session(); ?>
+<?= view('partials/navbar') ?>
   <!-- Menu Bar -->
   <div class="menu-bar">
   <div class="container">
@@ -205,9 +176,13 @@
     <div class="container">
       <div class="tab">
         <h3 style="text-align:center;">About US</h3>
-        <p>TIBRA ini adalah sebuah website untuk menjual barang-barang bla bla bla bla nla</p>
-        <p>Kami adalah perusahaan yang berdedikasi untuk menyediakan produk hardware berkualitas tinggi dengan harga terjangkau. Dengan pengalaman lebih dari 10 tahun di industri ini, kami bangga dapat melayani kebutuhan pelanggan kami dengan baik.</p>
+        <p>TIBRA HARDWARE adalah sebuah perusahaan importir hardware komputer terlengkap di indonesia</p>
         <p>Visi kami adalah menjadi penyedia perangkat keras terkemuka di Indonesia, sementara misi kami adalah memberikan pengalaman berbelanja yang mudah, aman, dan menyenangkan bagi semua pelanggan kami.</p>
+        <p>Mengapa Memilih TIBRA HARDWARE?
+        <p>Produk Resmi & Bergaransi</p> 
+        <p>Harga Kompetitif karena Impor Langsung</p>
+        <p>Jaringan Distribusi Luas ke toko-toko komputer, e-commerce, dan proyek IT</p>
+        <p>Layanan Customer Service & Technical Support yang responsif</p>
       </div>
     </div>
   </div>

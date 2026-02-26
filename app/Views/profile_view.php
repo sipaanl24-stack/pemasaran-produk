@@ -42,17 +42,9 @@ $session = \Config\Services::session();
     
     <div class="profile-card">
       <div class="d-flex justify-content-between align-items-center">
-        <h3 class="mb-0">Profile Information</h3>
+        <h3 class="mb-4">Profile Information</h3>
       </div>
-      <div class="mb-4">
-        <p><strong>Member since:</strong> 
-          <?= $session->get('created_at') ? date('F Y', strtotime($session->get('created_at'))) : 'N/A' ?>
-        </p>
-        <p><strong>Last Login:</strong> 
-          <?= $session->get('last_login') ? date('M d, Y H:i', strtotime($session->get('last_login'))) : 'N/A' ?>
-        </p>
-      </div>
-      
+
       <form action="<?= base_url('profile/update') ?>" method="post">
         <?= csrf_field() ?>
         
@@ -60,19 +52,19 @@ $session = \Config\Services::session();
           <label class="form-label">Full Name</label>
           <input type="text" class="form-control" name="fullname" value="<?= esc($session->get('fullname') ?? '') ?>">
         </div>
-        
-        <div class="row mb-3">
-          <div class="col-md-6">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" name="email" value="<?= esc($session->get('email') ?? '') ?>" readonly>
-            <small class="text-muted">Email cannot be changed</small>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Phone Number</label>
-            <input type="text" class="form-control" name="phone" value="<?= esc($session->get('no_telepon') ?? '') ?>">
-          </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" value="<?= esc($session->get('email') ?? '') ?>">
+          <small class="text-muted">Pastikan email aktif dan valid</small>
         </div>
-        
+
+
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text" class="form-control" name="phone" value="<?= esc($session->get('no_telepon') ?? '') ?>">
+        </div>
+
         <div class="mb-3">
           <label class="form-label">Address</label>
           <textarea class="form-control" name="address" rows="3"><?= esc($session->get('address') ?? '') ?></textarea>
@@ -81,26 +73,31 @@ $session = \Config\Services::session();
         <div class="row mb-3">
           <div class="col-md-6">
             <label class="form-label">Current Password</label>
-            <input type="password" class="form-control" name="current_password" placeholder="Enter current password">
+            <input type="password" class="form-control" name="current_password" placeholder="Masukkan password saat ini">
           </div>
           <div class="col-md-6">
-            <label class="form-label">Confirm Password</label>
-            <input type="password" class="form-control" name="confirm_password" placeholder="Confirm password">
+            <label class="form-label">Change Password (Optional)</label>
+            <input type="password" class="form-control" name="confirm_password" placeholder="Masukkan password baru">
           </div>
         </div>
         
         <div class="mb-4">
-          <label class="form-label">New Password (optional)</label>
-          <input type="password" class="form-control" name="new_password" placeholder="Enter new password">
-          <small class="text-muted">Leave blank if you don't want to change password</small>
+          <label class="form-label">Re-Type New Password</label>
+          <input type="password" class="form-control" name="new_password" placeholder="Ulangi password">
+          <small class="text-muted">Kosongkan jika tidak ingin mengganti password</small>
         </div>
         
-        <div class="d-grid">
-          <button type="submit" class="btn btn-primary">Save Changes</button><br> 
+        <div class="d-grid mb-2">
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
         </div>
       </form>
-      <a href="<?= base_url('/') ?>">
-        <button class="btn btn-primary btn-danger w-100">BACK</button>
+      
+      <?php
+        $role = $session->get('role');
+        $backUrl = ($role === 'Admin') ? base_url('dashboard') : base_url('/');
+      ?>
+      <a href="<?= $backUrl ?>">
+        <button class="btn btn-danger w-100">KEMBALI</button>
       </a>
     </div>
   </div>

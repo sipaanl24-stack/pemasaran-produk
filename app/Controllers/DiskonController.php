@@ -35,33 +35,56 @@ class DiskonController extends Controller
         }
 
         $id_produk = $this->request->getPost('id_produk');
-        $diskon = $this->request->getPost('diskon');
+        $diskon    = $this->request->getPost('diskon');
 
-        // Ambil harga produk dari database
+        // Ambil data produk
         $produk = $this->produkModel->find($id_produk);
         if (!$produk) {
             return redirect()->back()->with('error', 'Produk tidak ditemukan.');
         }
+
         $harga_produk = $produk['harga_produk'];
+        $harga_akhir  = $harga_produk * (1 - ($diskon / 100));
 
-        // Hitung harga akhir
-        $harga_akhir = $harga_produk * (1 - ($diskon / 100));
+        // Cek apakah produk sudah punya diskon
+        $existing = $this->diskonModel->getByProduk($id_produk);
 
-        $this->diskonModel->save([
-            'id_produk'   => $id_produk,
-            'diskon'      => $diskon,
-            'harga_akhir' => $harga_akhir
-        ]);
+        if ($existing) {
+            // Jika sudah ada, lakukan update
+            $this->diskonModel->update($existing['id_diskon'], [
+                'id_produk'   => $id_produk,
+                'diskon'      => $diskon,
+                'harga_akhir' => $harga_akhir
+            ]);
+
+            $message = 'Diskon berhasil diperbarui.';
+
+            // Catat log update
+            $activity = 'Memperbarui diskon ' . $diskon . '% pada produk ' . $produk['nama_produk'];
+        } else {
+            // Jika belum ada, insert baru
+            $this->diskonModel->save([
+                'id_produk'   => $id_produk,
+                'diskon'      => $diskon,
+                'harga_akhir' => $harga_akhir
+            ]);
+
+            $message = 'Diskon berhasil ditambahkan.';
+
+            // Catat log insert
+            $activity = 'Menambahkan diskon ' . $diskon . '% pada produk ' . $produk['nama_produk'];
+        }
+
         // Simpan ke tabel log
         $db = \Config\Database::connect();
         $db->table('log')->insert([
             'id_user'    => session()->get('id_user'),
             'fullname'   => session()->get('fullname'),
-            'activity'   => 'Telah mengatur diskon ' . $diskon . '% pada produk ' . $produk['nama_produk'],
+            'activity'   => $activity,
             'created_at' => date('Y-m-d H:i:s')
         ]);
 
-        return redirect()->to('/diskon')->with('success', 'Diskon berhasil ditambahkan.');
+        return redirect()->to('/diskon')->with('success', $message);
     }
 
     public function update($id)

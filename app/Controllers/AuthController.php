@@ -19,44 +19,40 @@ class AuthController extends BaseController
     // ✅ REGISTER SYSTEM
     // =======================
     public function saveRegister()
-    {
-        $userModel = new UserModel();
+{
+    $userModel = new UserModel();
 
-        // Ambil data dari form
-        $fullname = $this->request->getPost('fullname');
-        $email    = $this->request->getPost('email');
-        $password = $this->request->getPost('password');
-        $address  = $this->request->getPost('address');
-        $role     = $this->request->getPost('role') ?? 'Customer';
+    $fullname = $this->request->getPost('fullname');
+    $email    = $this->request->getPost('email');
+    $password = $this->request->getPost('password');
+    $role     = $this->request->getPost('role') ?? 'Customer';
 
-        // Hash password & siapkan data
-        $data = [
-            'fullname' => $fullname,
-            'email'    => $email,
-            'password' => password_hash($password, PASSWORD_DEFAULT),
-            'address'  => $address,
-            'role'     => $role
-        ];
+    $data = [
+        'fullname' => $fullname,
+        'email'    => $email,
+        'password' => password_hash($password, PASSWORD_DEFAULT),
+        'role'     => $role
+    ];
 
-        // Simpan ke database
-        $userModel->insert($data);
+    $userModel->insert($data);
+    $user = $userModel->where('email', $email)->first();
 
-        // Ambil data user utk session
-        $user = $userModel->where('email', $email)->first();
+    $session = session();
+    $session->set([
+        'id_user'    => $user['id_user'],
+        'fullname'   => $user['fullname'],
+        'email'      => $user['email'], // tambahkan ini
+        'role'       => $user['role'],
+        'address' => $user['address'],
+        'isLoggedIn' => true,
+        'logged_in'  => true
+    ]);
+    
+    
 
-        // ✅ SET SESSION KONSISTEN id_user
-        $session = session();
-        $session->set([
-            'id_user'   => $user['id_user'], // konsisten
-            'fullname'  => $user['fullname'],
-            'address'   => $user['address'],
-            'role'      => $user['role'],
-            'isLoggedIn'=> true,
-            'logged_in' => true
-        ]);
+    return redirect()->to('/login')->with('success', 'Registrasi berhasil! Silahkan login.');
+}
 
-        return redirect()->to('/login')->with('success', 'Registrasi berhasil! Silahkan login.');
-    }
 
     // =======================
     // ✅ LOGIN SYSTEM
@@ -67,44 +63,48 @@ class AuthController extends BaseController
     }
 
     public function doLogin()
-    {
-        $userModel = new UserModel();
-        $email = $this->request->getPost('email');
-        $password = $this->request->getPost('password');
+{
+    $userModel = new UserModel();
+    $email = $this->request->getPost('email');
+    $password = $this->request->getPost('password');
 
-        $user = $userModel->where('email', $email)->first();
+    $user = $userModel->where('email', $email)->first();
 
-        if ($user && password_verify($password, $user['password'])) {
-            // ✅ SET SESSION KONSISTEN id_user
-            session()->set([
-                'id_user'   => $user['id_user'],
-                'fullname'  => $user['fullname'],
-                'role'      => $user['role'],
-                'address'   => $user['address'],
-                'isLoggedIn'=> true,
-                'logged_in' => true
+    if ($user && password_verify($password, $user['password'])) {
+        // ✅ Inisialisasi session
+        $session = session();
+
+        // ✅ SET SESSION
+        $session->set([
+            'id_user'    => $user['id_user'],
+            'fullname'   => $user['fullname'],
+            'email'      => $user['email'], // tambahkan ini juga
+            'role'       => $user['role'],
+            'address' => $user['address'],
+            'isLoggedIn' => true,
+            'logged_in'  => true
+        ]);
+        
+
+        if ($user['role'] === 'Admin') {
+            $db = \Config\Database::connect();
+            $db->table('log')->insert([
+                'id_user'    => $user['id_user'],
+                'fullname'   => $user['fullname'],
+                'activity'   => 'Telah Login',
+                'created_at' => date('Y-m-d H:i:s')
             ]);
-
-            // Jika Admin → log aktivitas
-            if ($user['role'] === 'Admin') {
-                $db = \Config\Database::connect();
-                $db->table('log')->insert([
-                    'id_user'    => $user['id_user'],
-                    'fullname'   => $user['fullname'],
-                    'activity'   => 'Telah Login',
-                    'created_at' => date('Y-m-d H:i:s')
-                ]);
-                return redirect()->to('dashboard');
-            } elseif ($user['role'] === 'Customer') {
-                return redirect()->to('/'); // Halaman Customer
-            } else {
-                return redirect()->to('/');
-            }
-
+            return redirect()->to('dashboard');
+        } elseif ($user['role'] === 'Customer') {
+            return redirect()->to('/');
         } else {
-            return redirect()->to('login')->with('error', 'Email atau Password salah');
+            return redirect()->to('/');
         }
+    } else {
+        return redirect()->to('login')->with('error', 'Email atau Password salah');
     }
+}
+
 
     // =======================
     // ✅ LOGOUT SYSTEM
@@ -133,6 +133,11 @@ class AuthController extends BaseController
     public function forpas(): string
     {
         return view('Login/forgot_password.php');
+    }
+
+    public function verif(): string
+    {
+        return view('Login/verify-otp.php');
     }
 
     // Proses kirim OTP

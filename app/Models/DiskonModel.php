@@ -18,4 +18,10 @@ class DiskonModel extends Model
             ->join('produk', 'produk.id_produk = diskon.id_produk', 'left')
             ->get()->getResultArray();
     }
+
+    public function getByProduk($id_produk)
+    {
+        return $this->where('id_produk', $id_produk)->first();
+    }
+
 }

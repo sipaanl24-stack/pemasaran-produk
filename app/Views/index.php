@@ -129,6 +129,59 @@
       margin-top: 40px;
     }
 
+    .scrolling-wrapper {
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scrolling-wrapper .card {
+      display: inline-block;
+      margin-right: 15px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .scrolling-wrapper .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card-diskon {
+      display: flex;
+      flex-direction: column;
+      min-width: 250px;
+      max-width: 300px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      background-color: #fff;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .card-diskon:hover {
+      transform: scale(1.03);
+    }
+
+    .card-diskon img {
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-diskon .card-body {
+      padding: 10px;
+    }
+
+
+    @media (max-width: 576px) {
+      .scrolling-wrapper .card {
+        min-width: 200px;
+      }
+    }
+
+
     @media (max-width: 768px) {
       .profile-sidebar {
         width: 300px;
@@ -146,38 +199,8 @@
 </head>
 <body>
   <!-- Navbar -->
-<nav class="navbar navbar-expand-lg px-4">
-  <a class="navbar-brand fw-bold" href="<?= base_url() ?>">TIBRA <span>HARDWARE</span></a>
-  <div class="ms-auto d-flex align-items-center">
-    <ul class="navbar-nav flex-row gap-3">
-      <?php 
-      $session = \Config\Services::session();
-      if (!$session->get('logged_in')): ?>
-        <!-- Jika belum login -->
-        <li class="nav-item">
-          <a class="nav-link" href="<?= base_url('login') ?>">Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="<?= base_url('register') ?>">Register</a>
-        </li>
-      <?php else: ?>
-        <!-- Jika sudah login -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-            <i class="bi bi-person-circle me-1"></i>
-            <?= esc($session->get('fullname')) ?>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="<?= base_url('profile') ?>">Profile</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="<?= base_url('logout') ?>">Logout</a></li>
-          </ul>
-        </li>
-      <?php endif; ?>
-    </ul>
-  </div>
-</nav>
-
+<?php $session = session(); ?>
+<?= view('partials/navbar') ?>
 <!-- Menu Bar -->
 <div class="menu-bar">
   <div class="container">
@@ -238,6 +261,33 @@
   </div>
 </div>
 
+<!-- Produk Diskon -->
+<div class="container my-5">
+  <h4 class="mb-4 fw-bold">💸 Diskon Spesial untuk Kamu</h4>
+  <div class="scrolling-wrapper d-flex">
+    <?php if (!empty($produkDiskon)) : ?>
+      <?php foreach ($produkDiskon as $diskon) : ?>
+        <div class="card h-100 d-flex flex-column me-3" style="min-width: 220px; max-width: 250px;">
+          <img src="<?= base_url('uploads/' . $diskon['photo_produk']) ?>" class="card-img-top img-fluid" alt="<?= esc($diskon['nama_produk']) ?>" style="object-fit: cover; height: 200px;">
+          <div class="card-body d-flex flex-column">
+            <h6 class="card-title mb-1 text-truncate" style="max-width:100%;">
+                <?= esc($diskon['nama_produk']) ?>
+            </h6>
+            <p class="card-text text-muted mb-1"><?= esc($diskon['merk_produk']) ?> - <?= esc($diskon['type_produk']) ?></p>
+            <div class="mb-1">
+              <span class="text-danger fw-bold">Rp <?= number_format($diskon['harga_akhir'], 0, ',', '.') ?></span><br>
+              <small class="text-muted text-decoration-line-through">Rp <?= number_format($diskon['harga_produk'], 0, ',', '.') ?></small>
+            </div>
+            <span class="badge bg-danger mb-2">Diskon <?= $diskon['diskon'] ?>%</span>
+            <a href="<?= base_url('home/detail/' . $diskon['id_produk']) ?>" class="btn btn-sm btn-outline-primary mt-auto">Lihat Detail</a>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    <?php else : ?>
+      <p class="text-muted">Tidak ada produk diskon saat ini.</p>
+    <?php endif; ?>
+  </div>
+</div>
 
 
 <!-- Daftar Semua Produk -->

@@ -7,5 +7,6 @@ class UserModel extends Model
 {
     protected $table = 'user';
     protected $primaryKey = 'id_user';
-    protected $allowedFields = ['fullname', 'email', 'password', 'role'];
+    protected $allowedFields = ['fullname', 'email', 'password', 'role', 'address', 'no_telepon'];
+
 }

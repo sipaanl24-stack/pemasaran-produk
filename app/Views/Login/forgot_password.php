@@ -19,7 +19,7 @@
   </div>
 
   <div class="card">
-    <div class="login-form">
+    <div class="login-form"> 
         <?php if (session()->getFlashdata('error')): ?>
         <div class="alert alert-danger">
           <?= session()->getFlashdata('error') ?>
@@ -32,14 +32,6 @@
             <input type="email" name="email" placeholder="Masukkan Email" required>
           </div>
           <input style="display: flex;" type="submit" value="SEND">
-        </form>
-
-        <form action="<?= base_url('verify-otp') ?>" method="post">
-          <div class="field" style="color: black;">
-            <label>OTP</label>
-            <input type="text" name="otp" placeholder="Masukkan OTP" required>
-          </div>
-          <input type="submit" value="VERIFY OTP">
         </form>
         <div class="sign">
           <span style="color: black;">Already have account?<a href="login" style="color:blue; text-decoration:none;"> Login Here</a></span>

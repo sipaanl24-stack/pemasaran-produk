@@ -13,6 +13,7 @@
 
     <!-- Custom fonts for this template-->
     <link href="admin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
@@ -32,7 +33,7 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="dashboard">
-                <div class="sidebar-brand-text mx-3">TIBRA <sup>v0.01</sup></div>
+                <div class="sidebar-brand-text mx-3">TIBRA <sup>v1.00</sup></div>
             </a>
 
             <!-- Divider -->
@@ -67,22 +68,7 @@
                         <a class="collapse-item" href="diskon">Discount</a>
                         <a class="collapse-item" href="user">User</a>
                         <a class="collapse-item" href="report">Report</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Web Menu</span>
-                </a>
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Web Menu:</h6>
-                        <a class="collapse-item" href="">Coming Soon</a>
+                        <a class="collapse-item" href="pengiriman">Pengiriman</a>
                     </div>
                 </div>
             </li>
@@ -112,30 +98,18 @@
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
-                        <li class="nav-item dropdown no-arrow">
-                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small"><?= session()->get('fullname'); ?></span>
-                            </a>
-                            <!-- Dropdown - User Information -->
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
-                                <a class="dropdown-item" href="dashboard">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Activity Log
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="login" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
-                                </a>
-                            </div>
+                        <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small"><?= session()->get('fullname'); ?></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="<?= base_url('profile') ?>">Profile</a></li>
+                            <li><a class="dropdown-item" href="dashboard">Activity Log</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login">Logout</a></li>
+                        </ul>
                         </li>
-
                     </ul>
                 </nav>
                 <!-- End of Topbar -->
@@ -155,7 +129,7 @@
                                 <p style="color:green;"><?= session()->getFlashdata('success') ?></p>
                             <?php endif; ?>
                             <div class="d-flex justify-content-between mb-3">
-                                <a href="tambah_produk.php" class="btn btn-success" data-toggle="modal" data-target="#modalProduk">
+                                <a class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalProduk">
                                     <i class="fas fa-plus-circle"></i> Tambah Produk
                                 </a>
                             </div>
@@ -205,7 +179,7 @@
                                             <td class="text-center">
                                                 <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditProduk<?= $p['id_produk'] ?>">Edit</button>
                                                 <a href="delete/<?= $p['id_produk'] ?>" onclick="return confirm('Hapus produk ini?')">
-                                                <button class="btn btn-sm btn-danger">Hapus</button>
+                                                <button class="btn btn-sm btn-danger">Hapus</button> 
                                                 </a>
                                             </td>
                                             </tr>
@@ -257,13 +231,13 @@
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login">Logout</a>
+                    <a class="btn btn-primary" href="<?= base_url('logout') ?>">Logout</a>
                 </div>
             </div>
         </div>
     </div>
-
-    <!--- MODAL -->
+    
+<!--- MODAL -->
 <div class="modal fade" id="modalProduk" tabindex="-1" role="dialog" aria-labelledby="modalProdukLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-dialog modal-xl" role="document">
@@ -272,8 +246,8 @@
         <?= csrf_field() ?>
         <div class="modal-header">
             <h5 class="modal-title" id="modalProdukLabel">Tambah Produk</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-            <span aria-hidden="true">&times;</span>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            <span aria-hidden="true"></span>
             </button>
         </div>
         <div class="modal-body">
@@ -296,6 +270,8 @@
                     <option value="Mouse">Mouse</option>
                     <option value="Monitor">Monitor</option>
                     <option value="CPU">CPU</option>
+                    <option value="VGA">VGA</option>
+                    <option value="Processor">Processor</option>
                     <option value="Lainnya">Lainnya</option>
                     </select>
                 </div>
@@ -327,7 +303,7 @@
             </div>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
             <button type="submit" class="btn btn-primary">Simpan</button>
         </div>
         </form>
@@ -337,17 +313,15 @@
 </div>
 
 <?php foreach ($produk as $p): ?>
-    <!--- MODAL -->
+<!--- MODAL -->
 <div class="modal fade" id="modalEditProduk<?= $p['id_produk'] ?>" tabindex="-1" role="dialog" aria-labelledby="modalEditProduk<?= $p['id_produk'] ?>Label" aria-hidden="true">
   <div class="modal-dialog modal-xl" role="document">
     <div class="modal-content">
       <form action="<?= site_url('update/' . $p['id_produk']) ?>" method="post" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <div class="modal-header">
-          <h5 class="modal-title" id="modalEditProduk<?= $p['id_produk'] ?>Label">Edit Produk</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-            <span aria-hidden="true">&times;</span>
-          </button>
+        <h5 class="modal-title" id="modalEditProduk<?= $p['id_produk'] ?>Label">Edit Produk</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body">
           <div class="container-fluid">
@@ -376,6 +350,8 @@
                     <option value="Mouse" <?= ($p['type_produk'] ?? '') == 'Mouse' ? 'selected' : '' ?>>Mouse</option>
                     <option value="Monitor" <?= ($p['type_produk'] ?? '') == 'Monitor' ? 'selected' : '' ?>>Monitor</option>
                     <option value="CPU" <?= ($p['type_produk'] ?? '') == 'CPU' ? 'selected' : '' ?>>CPU</option>
+                    <option value="VGA" <?= ($p['type_produk'] ?? '') == 'VGA' ? 'selected' : '' ?>>VGA</option>
+                    <option value="Processor" <?= ($p['type_produk'] ?? '') == 'Processor' ? 'selected' : '' ?>>Processor</option>
                     <option value="Lainnya" <?= ($p['type_produk'] ?? '') == 'Lainnya' ? 'selected' : '' ?>>Lainnya</option>
                   </select>
                 </div>
@@ -407,7 +383,7 @@
         </div>
         <input type="hidden" name="old_photo_produk" value="<?= esc($p['photo_produk'] ?? '') ?>">
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
           <button type="submit" class="btn btn-primary">Simpan</button>
         </div>
       </form>
@@ -416,11 +392,9 @@
 </div>
 <?php endforeach ?>
 
-
-
     <!-- Bootstrap core JavaScript-->
     <script src="admin/vendor/jquery/jquery.min.js"></script>
-    <script src="admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Core plugin JavaScript-->
     <script src="admin/vendor/jquery-easing/jquery.easing.min.js"></script>

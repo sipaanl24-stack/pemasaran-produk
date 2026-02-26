@@ -131,37 +131,9 @@
 <body>
 
  <!-- Navbar -->
- <nav class="navbar navbar-expand-lg px-4">
-    <a class="navbar-brand fw-bold" href="<?= base_url() ?>">TIBRA <span>HARDWARE</span></a>
-    <div class="ms-auto d-flex align-items-center">
-      <ul class="navbar-nav flex-row gap-3">
-        <?php 
-        $session = \Config\Services::session();
-        if (!$session->get('logged_in')): ?>
-          <!-- Jika belum login -->
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('login') ?>">Login</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="<?= base_url('register') ?>">Register</a>
-          </li>
-        <?php else: ?>
-          <!-- Jika sudah login -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-              <i class="bi bi-person-circle me-1"></i>
-              <?= esc($session->get('fullname')) ?>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="<?= base_url('profile') ?>">Profile</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="<?= base_url('logout') ?>">Logout</a></li>
-            </ul>
-          </li>
-        <?php endif; ?>
-      </ul>
-    </div>
-  </nav>
+   <!-- Navbar -->
+<?php $session = session(); ?>
+<?= view('partials/navbar') ?>
 
 <!-- Menu Bar -->
 <div class="menu-bar">
@@ -169,7 +141,7 @@
     <div class="row align-items-center">
       <div class="col-12 col-md-auto mb-2 mb-md-0">
         <ul class="d-flex flex-wrap align-items-center mb-0">
-          <li class="me-3"><a href="#">Beranda</a></li>
+          <li class="me-3"><a href="<?= base_url('/') ?>">Beranda</a></li>
           <li class="me-3"><a href="<?= base_url('kategori') ?>">Kategori</a></li>
           <li class="me-3"><a href="<?= base_url('about') ?>">Tentang</a></li>
         </ul>
@@ -201,11 +173,19 @@
         <?php foreach ($produk as $item) : ?>
             <div class="col-md-4 mb-3">
                 <div class="card">
-                    <img src="<?= base_url('uploads/' . $item['photo_produk']) ?>" class="card-img-top" alt="<?= esc($item['nama_produk']) ?>">
+                    <img src="<?= base_url('uploads/' . $item['photo_produk']) ?>" class="card-img-top" alt="<?= esc($item['nama_produk']) ?>" style="object-fit: contain;">
                     <div class="card-body">
                         <h5 class="card-title"><?= esc($item['nama_produk']) ?></h5>
                         <p class="card-text"><?= esc($item['merk_produk']) ?> - <?= esc($item['type_produk']) ?></p>
-                        <p class="card-text"><strong>Rp. <?= number_format($item['harga_produk'], 0, ',', '.') ?></strong></p>
+                        <?php if (!empty($item['harga_akhir'])) : ?>
+                        <p class="card-text">
+                          <span class="text-danger text-decoration-line-through">Rp <?= number_format($item['harga_produk'], 0, ',', '.') ?></span><br>
+                          <span class="text-success fw-bold">Rp <?= number_format($item['harga_akhir'], 0, ',', '.') ?></span>
+                        </p>
+                        <span class="badge bg-danger">Diskon <?= $item['diskon'] ?>%</span>
+                        <?php else : ?>
+                          <p class="card-text fw-bold">Rp <?= number_format($item['harga_produk'], 0, ',', '.') ?></p>
+                        <?php endif; ?>
                         <a href="<?= base_url('home/detail/' . $item['id_produk']) ?>" class="btn btn-primary">Detail</a>
                     </div>
                 </div>

@@ -32,7 +32,7 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="dashboard">
-                <div class="sidebar-brand-text mx-3">TIBRA <sup>v0.01</sup></div>
+                <div class="sidebar-brand-text mx-3">TIBRA <sup>v1.00</sup></div>
             </a>
 
             <!-- Divider -->
@@ -67,22 +67,7 @@
                         <a class="collapse-item" href="diskon">Discount</a>
                         <a class="collapse-item" href="user">User</a>
                         <a class="collapse-item active" href="report">Report</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Web Menu</span>
-                </a>
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Web Menu:</h6>
-                        <a class="collapse-item" href="">Coming Soon</a>
+                        <a class="collapse-item" href="pengiriman">Pengiriman</a>
                     </div>
                 </div>
             </li>
@@ -112,105 +97,107 @@
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
-                        <li class="nav-item dropdown no-arrow">
-                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small"><?= session()->get('fullname'); ?></span>
-                            </a>
-                            <!-- Dropdown - User Information -->
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
-                                <a class="dropdown-item" href="dashboard">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Activity Log
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="login" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
-                                </a>
-                            </div>
+                        <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small"><?= session()->get('fullname'); ?></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="<?= base_url('profile') ?>">Profile</a></li>
+                            <li><a class="dropdown-item" href="dashboard">Activity Log</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login">Logout</a></li>
+                        </ul>
                         </li>
-
                     </ul>
                 </nav>
-                <!-- End of Topbar -->
-
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
-                    <!-- Page Heading -->
-                    <div class="d-sm-flex align-items-center justify-content-between">
-                        <h1 class="h3 mb-0 text-gray-800">Laporan Penjualan</h1>
+            <!-- Page Heading -->
+            <div class="d-sm-flex align-items-center justify-content-between mb-3">
+                <h1 class="h3 mb-0 text-gray-800">Penjualan</h1>
+            </div>
+
+            <!-- Form Search & Filter -->
+            <form class="mb-3" method="get" action="">
+                <div class="form-row">
+                    <div class="col-md-3 mb-2">
+                        <input type="text" name="keyword" class="form-control" placeholder="Cari Barang..." value="<?= esc($_GET['keyword'] ?? '') ?>">
                     </div>
 
-                    <!-- Content Row -->
-                    <div class="row">
-                        <div class="container my-3">
-                            <div class="card shadow-lg">
-                                <div class="card-body">
-                                    <div style="max-height: 400px; overflow-y: auto;">
-                                    <table class="table table-bordered table-hover table-striped align-middle">
-                                        <thead class="table-primary">
-                                            <tr>
-                                            <th scope="col">ID</th>
+                    <div class="col-md-3 mb-2">
+                        <button type="submit" class="btn btn-primary btn-block">Search</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Content Row -->
+            <div class="row">
+                <div class="container my-3">
+                    <div class="card shadow-lg">
+                        <div class="card-body">
+                            <div style="max-height: 400px; overflow-y: auto;">
+                                <table class="table table-bordered table-hover table-striped align-middle">
+                                    <thead class="table-primary">
+                                        <tr class="text-center">
+                                            <th scope="col">No</th>
                                             <th scope="col">Nama</th>
                                             <th scope="col">Email</th>
                                             <th scope="col">Produk</th>
+                                            <th scope="col">Metode</th>
+                                            <th scope="col">Pengiriman</th>
                                             <th scope="col">Total</th>
                                             <th scope="col">Tanggal</th>
-                                            <th scope="col" class="text-center">Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        <?php foreach ($pembelian as $i => $row): ?>
-                                            <?php 
-                                            $cartItems = json_decode($row['cartItems'], true);
-                                            ?>
-                                            <tr>
-                                            <td><?= $i + 1 ?></td>
-                                            <td><?= esc($row['fullname']) ?></td>
-                                            <td><?= esc($row['email']) ?></td>
-                                            <td>
-                                                <ul class="mb-0">
-                                                <?php foreach ($cartItems as $item): ?>
-                                                    <li><?= esc($item['nama_produk']) ?> (<?= esc($item['qty']) ?>x)</li>
-                                                <?php endforeach; ?>
-                                                </ul>
-                                            </td>
-                                            <td>
-                                                Rp 
-                                                <?php 
-                                                $total = 0;
-                                                foreach ($cartItems as $item) {
-                                                    $total += $item['harga_produk'] * $item['qty'];
-                                                }
-                                                echo number_format($total, 0, ',', '.');
-                                                ?>
-                                            </td>
-                                            <td><?= date('Y-m-d H:i:s', strtotime($row['created_at'])) ?></td>
-                                                <td class="text-center">
-                                                <a href="<?= base_url('transaksi/delete/' . $row['id']) ?>" 
-                                                    onclick="return confirm('Apakah Anda yakin ingin menghapus transaksi ini?')"
-                                                    class="btn btn-sm btn-danger">
-                                                    Hapus
-                                                </a>
-                                                </td>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                        </tbody>
-                                    </table>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (!empty($pembelian)): ?>
+                                            <?php foreach ($pembelian as $i => $row): ?>
+                                                <tr>
+                                                    <td><?= $i + 1 ?></td>
+                                                    <td><?= esc($row['fullname']) ?></td>
+                                                    <td><?= esc($row['email']) ?></td>
+                                                    <td>
+                                                        <ul class="mb-0">
+                                                        <?php if (!empty($row['items'])): ?>
+                                                            <?php foreach ($row['items'] as $item): ?>
+                                                                <li><?= esc($item['nama_produk']) ?> (<?= esc($item['qty']) ?>x)</li>
+                                                            <?php endforeach; ?>
+                                                        <?php else: ?>
+                                                            <li><em>Tidak ada item</em></li>
+                                                        <?php endif; ?>
+                                                        </ul>
+                                                    </td>
+                                                    <td><?= esc($row['metode_pembayaran']) ?></td>
+                                                    <td><?= esc($row['pengiriman']) ?></td>
+                                                    <td>Rp <?= number_format($row['harga_total'], 0, ',', '.') ?></td>
+                                                    <td><?= date('Y-m-d H:i', strtotime($row['created_at'])) ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                                <?php else: ?>
+                                                    <tr>
+                                                        <td colspan="8" class="text-center text-danger">Penjualan tidak ditemukan.</td>
+                                                    </tr>
+                                                <?php endif; ?>
+                                                </tbody>
+                                        </table>
                                     </div>
                                 </div>
+                                <?php if (!empty($pembelian)): ?>
+                                            <?php
+                                                $exportUrl = base_url('admincontroller/export') . '?' . http_build_query([
+                                                    'keyword' => $_GET['keyword'] ?? '',
+                                                    'tanggal_awal' => $_GET['tanggal_awal'] ?? '',
+                                                    'tanggal_akhir' => $_GET['tanggal_akhir'] ?? '',
+                                                ]);
+                                            ?>
+                                            <div style="margin-left:20px;"><a href="<?= $exportUrl ?>" class="btn btn-success mb-3">Export Excel</a></div>
+                                <?php endif; ?>
                             </div>
                         </div>
-                    </div>
-                </div>
-                <!-- /.container-fluid -->
+                        </div>
+                <!-- End of container-fluid -->
 
             </div>
             <!-- End of Main Content -->
@@ -250,49 +237,49 @@
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login">Logout</a>
+                    <a class="btn btn-primary" href="<?= base_url('logout') ?>">Logout</a>
                 </div>
             </div>
         </div>
     </div>
 
-<!-- MODAL -->
-<div class="modal fade" id="modalUser" tabindex="-1" role="dialog" aria-labelledby="modalUserLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <form action="simpan_diskon.php" method="POST">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modalUserLabel">Edit User</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-            <div class="form-group">
-                <label for="harga">Nama</label>
-                <input type="text" class="form-control" name="harga" id="harga" required>
+    <!-- MODAL -->
+    <div class="modal fade" id="modalUser" tabindex="-1" role="dialog" aria-labelledby="modalUserLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="simpan_diskon.php" method="POST">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalUserLabel">Edit User</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="harga">Nama</label>
+                            <input type="text" class="form-control" name="harga" id="harga" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="harga">Email</label>
+                            <input type="email" class="form-control" name="harga" id="harga" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kategori">Type</label>
+                            <select class="form-control" name="kategori" id="kategori" required>
+                                <option value="" disabled selected>Pilih Kategori</option>
+                                <option value="Keyboard">Customer</option>
+                                <option value="Mouse">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
             </div>
-            <div class="form-group">
-                <label for="harga">Email</label>
-                <input type="email" class="form-control" name="harga" id="harga" required>
-            </div>
-            <div class="form-group">
-                <label for="kategori">Type</label>
-                <select class="form-control" name="kategori" id="kategori" required>
-                    <option value="" disabled selected>Pilih Kategori</option>
-                    <option value="Keyboard">Customer</option>
-                    <option value="Mouse">Admin</option>
-                </select>
-            </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan</button>
-        </div>
-      </form>
     </div>
-  </div>
-</div>
 
     <!-- Bootstrap core JavaScript-->
     <script src="admin/vendor/jquery/jquery.min.js"></script>

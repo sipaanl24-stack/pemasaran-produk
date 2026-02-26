@@ -72,6 +72,7 @@
 </div>
 
 <!-- Checkout Content -->
+<!-- Checkout Content -->
 <div class="container">
   <div class="checkout-container">
     <h3 class="checkout-header">SHOPPING</h3>
@@ -84,7 +85,16 @@
             <img src="/uploads/<?= esc($item['photo_produk']) ?>" class="product-img me-3">
             <div>
               <p class="fw-bold mb-1"><?= esc($item['nama_produk']) ?></p>
-              <p>Qty: <?= esc($item['qty']) ?> x Rp<?= number_format($item['harga_produk']) ?></p>
+              <p>
+                Qty: <?= esc($item['qty']) ?> x 
+                <?php if ($item['diskon'] > 0): ?>
+                  <span class="text-danger text-decoration-line-through">Rp<?= number_format($item['harga_produk']) ?></span><br>
+                  <span class="text-success fw-bold">Rp<?= number_format($item['harga_akhir']) ?></span><br>
+                  <span class="badge bg-danger">Diskon <?= $item['diskon'] ?>%</span>
+                <?php else: ?>
+                  Rp<?= number_format($item['harga_akhir']) ?>
+                <?php endif; ?>
+              </p>
               <p>Total: Rp<?= number_format($item['harga_total']) ?></p>
             </div>
           </div>
@@ -142,17 +152,40 @@
 
           <div class="mb-3">
             <label class="form-label">No. Rekening</label>
-            <input type="text" class="form-control" name="norek" pattern="\d{8,16}" required>
+            <input type="tel" 
+              class="form-control" 
+              name="norek" 
+              pattern="\d{8,16}" 
+              minlength="8" 
+              maxlength="16"
+              inputmode="numeric"
+              title="Nomor rekening harus 8-16 digit angka"
+              required oninput="this.value = this.value.replace(/\D/g, '')">
           </div>
 
           <div class="mb-3">
             <label class="form-label">No. Kartu</label>
-            <input type="text" class="form-control" name="nokartu" pattern="\d{12,16}" required>
+            <input type="tel" 
+                  class="form-control" 
+                  name="norek" 
+                  pattern="\d{12,16}" 
+                  minlength="12" 
+                  maxlength="16"
+                  inputmode="numeric"
+                  title="Nomor Kartu harus 12-16 digit angka"
+                  required
+                  oninput="this.value = this.value.replace(/\D/g, '')">
           </div>
 
           <div class="mb-3">
             <label class="form-label">PIN</label>
-            <input type="password" class="form-control" name="pin" pattern="\d{4,6}" required>
+              <input type="password" 
+              class="form-control" 
+              name="norek" 
+              pattern="\d{4}"  
+              maxlength="4"
+              title="PIN harus 4 digit angka"
+              required oninput="this.value = this.value.replace(/\D/g, '')">
           </div>
         </div>
 

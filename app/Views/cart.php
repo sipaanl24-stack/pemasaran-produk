@@ -21,30 +21,39 @@
       </tr>
     </thead>
     <tbody>
-      <!-- Contoh item -->
-      <tr>
-        <td>Produk A</td>
-        <td>Rp10.000</td>
-        <td>2</td>
-        <td>Rp20.000</td>
-        <td>
-          <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Hapus</button>
-        </td>
-      </tr>
-      <tr>
-        <td>Produk B</td>
-        <td>Rp15.000</td>
-        <td>1</td>
-        <td>Rp15.000</td>
-        <td>
-          <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Hapus</button>
-        </td>
-      </tr>
-    </tbody>
+<?php foreach ($cart as $item): ?>
+  <tr>
+    <td><?= esc($item['nama_produk']) ?></td>
+    <td>
+      <?php if ($item['diskon'] > 0): ?>
+        <span class="text-danger text-decoration-line-through">Rp <?= number_format($item['harga_produk'] / (1 - $item['diskon'] / 100), 0, ',', '.') ?></span><br>
+        <span class="text-success fw-bold">Rp <?= number_format($item['harga_produk'], 0, ',', '.') ?></span><br>
+        <span class="badge badge-danger">Diskon <?= $item['diskon'] ?>%</span>
+      <?php else: ?>
+        Rp <?= number_format($item['harga_produk'], 0, ',', '.') ?>
+      <?php endif; ?>
+    </td>
+    <td><?= $item['qty'] ?></td>
+    <td>Rp <?= number_format($item['harga_total'], 0, ',', '.') ?></td>
+    <td>
+      <a href="<?= base_url('cart/delete/' . $item['id_cart']) ?>" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Hapus</a>
+    </td>
+  </tr>
+<?php endforeach; ?>
+</tbody>
+
   </table>
 
   <div class="text-right">
     <h4>Total: <strong>Rp35.000</strong></h4>
+    <?php
+$totalAll = array_sum(array_column($cart, 'harga_total'));
+?>
+<div class="text-right">
+  <h4>Total: <strong>Rp <?= number_format($totalAll, 0, ',', '.') ?></strong></h4>
+  <button class="btn btn-success"><i class="fas fa-credit-card"></i> Checkout</button>
+</div>
+
     <button class="btn btn-success"><i class="fas fa-credit-card"></i> Checkout</button>
   </div>
 </div>

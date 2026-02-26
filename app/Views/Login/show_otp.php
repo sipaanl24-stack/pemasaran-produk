@@ -17,6 +17,6 @@
     <p style="font-size: 2rem;"><?= esc(session()->get('otp')) ?></p>
     <?php endif; ?>
 
-    <a href="<?php base_url('forpas') ?>">Kembali</a>
+    <a href="<?= base_url('verif') ?>" class="btn btn-primary">Lanjut ke Verifikasi OTP</a>
 </body>
 </html>

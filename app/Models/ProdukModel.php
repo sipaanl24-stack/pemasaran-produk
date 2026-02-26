@@ -21,6 +21,14 @@ class ProdukModel extends Model
         'disokon'
 
     ];
+    
+    public function getProdukWithDiskon()
+    {
+        return $this->db->table('produk')
+            ->select('produk.*, diskon.diskon, diskon.harga_akhir')
+            ->join('diskon', 'diskon.id_produk = produk.id_produk', 'left')
+            ->get()->getResultArray();
+    }
 
     protected $useTimestamps = false;   
 }
